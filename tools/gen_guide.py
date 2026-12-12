@@ -1672,6 +1672,14 @@ def _routes_sections(bus):
         info = " · ".join([x for x in (ti.get("addr"), ti.get("tel"), ti.get("date")) if x])
         secs.append(("터미널 안내", "", f'<p class="desc">{esc(ti["name"])} — {esc(info)}</p>'
                      + (f'<p class="links"><a href="{esc(ti["kakao"])}" target="_blank" rel="nofollow noopener">카카오맵</a></p>' if ti.get("kakao") else "")))
+    if isinstance(ti, dict) and ti.get("name"):
+        secs.append(("터미널·예매처 안내", "출발 시각과 예매는 버스타고·티머니GO 등 공식 예매처에서 확인하세요.",
+                     '<p class="note">시외버스는 버스타고·티머니GO, 고속버스는 코버스에서 좌석과 출발 시각을 확인하고 예매합니다.</p>'
+                     '<p class="links">'
+                     '<a href="https://www.bustago.or.kr/newweb/kr/ticket/ticket.do" target="_blank" rel="nofollow noopener">버스타고(시외 예매)</a>'
+                     '<a href="https://www.tmoneygo.com/" target="_blank" rel="nofollow noopener">티머니GO</a>'
+                     '<a href="https://www.kobus.co.kr/mrs/rotinf.do" target="_blank" rel="nofollow noopener">코버스(고속 예매)</a>'
+                     '</p>'))
     tr = [x for x in (bus.get("TERM_ROUTES") or []) if isinstance(x, dict)]
     if tr:
         rows = []
@@ -1818,6 +1826,8 @@ def build_bus_page(site: Site, tabs: list):
         what.append("시외·고속·공항버스")
     if has_train:
         what.append("KTX·기차")
+    if not term and isinstance(bus.get("TERM_INFO"), dict) and bus["TERM_INFO"].get("name"):
+        what.append("시외·고속 예매처")
     what_txt = " · ".join(what) if what else "버스 노선"
 
     title = f"{site.label} 버스노선표 — {what_txt} | {site.label} 생활정보"
@@ -1836,8 +1846,16 @@ def build_bus_page(site: Site, tabs: list):
         kinds = [k for k in ("시외", "고속", "공항", "기차") if any(k in str(r.get("kind") or "") for r in term)]
         d += f"터미널·역에서 출발하는 {'·'.join(kinds) if kinds else '시외·고속'} 노선 {fmt(len(term))}개의 행선지·요금·출발 시각도 함께 실었습니다. "
     if not (has_inter or has_train):
-        d += (f"{site.label} 시외·고속버스와 기차 시간표는 아직 싣지 않았습니다. "
-              "시외버스는 출발 터미널 홈페이지나 교통 앱에서 확인하세요.")
+        ti = bus.get("TERM_INFO") if isinstance(bus.get("TERM_INFO"), dict) else {}
+        if ti.get("name"):
+            where = ti.get("addr", "")
+            if ti.get("tel"):
+                where = (where + " · " + ti["tel"]).strip(" ·")
+            d += (f"{site.label}에서 타는 시외·고속버스 출발 시각과 예매는 버스타고·티머니GO 등 공식 예매처에서 확인하세요. "
+                  f"터미널은 {ti['name']}" + (f"({where})" if where else "") + "입니다. ")
+        else:
+            d += (f"{site.label} 시외·고속버스와 기차 시간표는 아직 싣지 않았습니다. "
+                  "시외버스는 출발 터미널 홈페이지나 교통 앱에서 확인하세요.")
     h1 = f"{site.label} 버스노선표 — {what_txt}"
     desc = d
     lead = d
@@ -1888,8 +1906,9 @@ def update_sitemap(repo: Path, base: str, paths, lastmod: str, dry=False):
     for u, lm in others:
         lines.append("  <url>\n")
         lines.append(f"    <loc>{u}</loc>\n")
-        if lm:
-            lines.append(f"    <lastmod>{lm.group(1)}</lastmod>\n")
+        lm_val = lastmod if (lastmod and u.rstrip("/") == base.rstrip("/")) else (lm.group(1) if lm else "")
+        if lm_val:
+            lines.append(f"    <lastmod>{lm_val}</lastmod>\n")
         lines.append("  </url>\n")
     for p in paths:
         lines.append("  <url>\n")

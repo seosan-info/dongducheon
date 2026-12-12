@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>동두천시 생활정보 | 병의원·약국·마트·놀이터 __NP__곳 · 축제·공연 __NE__건</title>
-<meta name="description" content="동두천시 생활 정보를 한 장에. 병의원·약국 __NC__, 마트·편의·전통시장 __NM__, 운동·체육 __NF__, 놀이터·키즈카페 __NK__곳, 동두천시청에서 차로 3시간 안 아이 나들이 __NJ__곳(__J1__·__J2__·__J3__), 축제·공연·전시 __NE__건, 12월 할인·이벤트 __ND__개 브랜드(__NS__개 지점), 동두천 시내버스 __NB__개 노선까지 2026년 12월 12일 기준 공개 자료와 지도 교차확인으로 정리했습니다.">
+<meta name="description" content="동두천시 생활 정보를 한 장에. 병의원·약국 __NC__, 마트·편의·전통시장 __NM__, 운동·체육 __NF__, 놀이터·키즈카페 __NK__곳, 동두천시청에서 차로 3시간 안 아이 나들이 __NJ__곳(__J1__·__J2__·__J3__), 축제·공연·전시 __NE__건, 12월 할인·이벤트 __ND__개 브랜드(__NS__개 지점), 동두천 시내버스 __NB__개 노선까지 2026년 12월 13일 기준 공개 자료와 지도 교차확인으로 정리했습니다.">
 <meta name="keywords" content="동두천, 동두천시, 생연동, 지행동, 소요산, 자유수호평화박물관, 경기북부어린이박물관, 니지모리스튜디오, 동두천자연휴양림, 동두천 병원, 야간병원, 소아과, 아이랑 갈만한곳, 마트 휴무일, 축제, 동두천시민회관, 시내버스 시간표">
 <meta name="theme-color" content="#f5f6f2">
 <meta property="og:type" content="website">
@@ -1181,6 +1181,15 @@ body.lock{overflow:hidden}
 .tchip{flex:0 0 auto;height:32px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink2);font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
 .tchip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
 .thint{margin:2px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
+/* ── 터미널 안내 카드(시외·고속·공항) — 2026-12-13 ── */
+.tterm{margin:0 0 10px;padding:11px 13px;border:1px solid var(--line);border-radius:13px;background:#fff;box-shadow:var(--sh1)}
+.tterm .tt-h{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.tterm .tt-h .tt-ico{font-size:15px;line-height:1}
+.tterm .tt-a{margin:4px 0 0;font-size:12.2px;line-height:1.5;color:var(--muted);word-break:keep-all}
+.tterm .tt-n{margin:6px 0 0;font-size:12.2px;line-height:1.55;color:var(--ink2);word-break:keep-all}
+.tterm .tt-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tterm .tt-links a{display:inline-flex;align-items:center;height:30px;padding:0 11px;border-radius:999px;border:1px solid var(--green-l);background:#f4f9f6;color:var(--green-d);font-size:12.2px;font-weight:750;text-decoration:none;white-space:nowrap}
+@media(hover:hover){.tterm .tt-links a:hover{background:var(--green);border-color:var(--green);color:#fff}}
 .tcnt{margin:10px 0 8px;font-size:13px;color:var(--muted)}
 .tlist{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 @media(min-width:760px){.tlist{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
@@ -1581,7 +1590,7 @@ footer .fupd{margin:0 0 7px;font-size:11.3px;line-height:1.5;color:var(--muted2)
         </a>
         <div class="favwrap">
           <button class="favstar" id="favstar" type="button" aria-pressed="false" aria-label="즐겨찾기 보기"><span class="fs-ic" aria-hidden="true">☆</span><span class="fs-n" id="favstarn">0</span></button>
-          <span class="hupd">최종 업데이트 2026. 12. 12.</span>
+          <span class="hupd">최종 업데이트 2026. 12. 13.</span>
         </div>
       </div>
     </div>
@@ -1620,15 +1629,15 @@ footer .fupd{margin:0 0 7px;font-size:11.3px;line-height:1.5;color:var(--muted2)
   <div class="subs" id="subs" role="group" aria-label="세부 분류"></div>
   <div class="countbar">
     <p class="count" id="count"></p>
-    <span class="upd">최종 업데이트 2026. 12. 12.</span>
+    <span class="upd">최종 업데이트 2026. 12. 13.</span>
   </div>
   <div id="list"></div>
 </main>
 
 <footer>
   <div class="wrap">
-    <p class="fupd">최종 업데이트 2026. 12. 12.</p>
-    <span class="fl"><span class="fdot"></span>동두천시 생활정보 · 최종 업데이트 2026. 12. 12. · 카카오맵·공공데이터 교차확인</span>
+    <p class="fupd">최종 업데이트 2026. 12. 13.</p>
+    <span class="fl"><span class="fdot"></span>동두천시 생활정보 · 최종 업데이트 2026. 12. 13. · 카카오맵·공공데이터 교차확인</span>
     <span class="fright"><a class="frep-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSefxkluYM6Zz8fv6xk2s-F1BMDFyric_NjiFbKfHNaK-ny4jw/viewform?usp=pp_url&entry.1841348271=%EB%8F%99%EB%91%90%EC%B2%9C%EC%8B%9C" target="_blank" rel="noopener" aria-label="정보 수정 제보 (새 탭, 구글 폼)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20.4h16"/><path d="M14.2 4.4a2.4 2.4 0 0 1 3.4 3.4L8.4 17H5v-3.4Z"/></svg>정보 수정 제보</a><span class="ftxt">지도 링크는 카카오맵·네이버지도로 연결됩니다 · <a href="#top" id="totop">맨 위로</a></span></span>
     <p class="fguide"><a href="./guide/">전체 목록 보기 →</a></p>
     <p class="fnote">상단 할인정보 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.</p>
@@ -1801,7 +1810,7 @@ const ROUTE_NOS = ["6","33","50","51","52","53","55","57","60","S1","S2","100","
      대조해 정리한 참고값입니다. 요일·계절에 따라 달라질 수 있습니다.
      요금은 2026. 10. 1. 시외·고속 9% 인상 반영값(개통 안내 요금은 각 노선 note에 함께 적음).
    · 실제 좌석·등급·요금은 예매 페이지에서 날짜와 시간을 골라 확인합니다. */
-const TERM_INFO = {"name": "동두천터미널", "addr": "경기 동두천시 평화로2169번길 21", "tel": "031-865-9060", "date": "2026. 12. 12."};
+const TERM_INFO = {"name": "동두천터미널", "addr": "경기 동두천시 평화로2169번길 21", "tel": "031-865-9060", "date": "2026. 12. 13."};
 const TERM_ROUTES = [];
 const TERM_BOOK = {
   kobus: 'https://www.kobus.co.kr/mrs/rotinf.do',
@@ -1929,7 +1938,7 @@ const TIERS = [
     subs:[['live','🔥 이벤트 중'],['beauty','뷰티·생활'],
           ['cafe','카페·빵·간식'],['chicken','버거·치킨·피자'],['mart','마트']] },
   { id:'bus',     label:'🚌 버스노선표',   sm:'🚌 버스노선표',   icon:'bus',
-    subs:[['city','시내버스']] },
+    subs:[['city','시내버스'],['inter','시외·고속·공항']] },
   { id:'hotdeal', label:'실시간핫딜', sm:'실시간핫딜',  icon:'fire', hot:true, subs:[] }
 ];
 /* ⭐ 즐겨찾기는 3×3 9번째 칸에서 검색창 옆 작은 별 버튼으로 이동(2026-12-09 파일럿).
@@ -2255,8 +2264,8 @@ function renderSubs(){
   if (state.tier === 'bus'){
     el.subs.classList.add('on');
     el.subs.innerHTML = chipRow(null, TIERS.find(x => x.id === 'bus').subs
-      .filter(([id]) => id === 'city' || busCount(id) > 0)
-      .map(([id, label]) => [id, label, busCount(id), state.sub === id]), 'sub', 'split2');
+      .filter(([id]) => id === 'city' || id === 'inter' || busCount(id) > 0)
+      .map(([id, label]) => [id, label, busCount(id) || '', state.sub === id]), 'sub', 'split2');
     return;
   }
   if (state.tier === 'events'){
@@ -2738,9 +2747,30 @@ function termCard(r){
     </div>
   </article>`;
 }
+/* 터미널 안내(이름·주소·예매처) — 시외·고속·공항 화면 맨 위 */
+function termHead(){
+  const ti = (typeof TERM_INFO === 'object' && TERM_INFO) ? TERM_INFO : {};
+  const book = (typeof TERM_BOOK === 'object' && TERM_BOOK) ? TERM_BOOK : {};
+  const links = [];
+  if (book.bustago) links.push(`<a href="${book.bustago}" target="_blank" rel="noopener">버스타고 예매</a>`);
+  links.push('<a href="https://www.tmoneygo.com/" target="_blank" rel="noopener">티머니GO</a>');
+  if (book.kobus) links.push(`<a href="${book.kobus}" target="_blank" rel="noopener">코버스(고속)</a>`);
+  return `<div class="tterm">
+    <div class="tt-h"><span class="tt-ico" aria-hidden="true">🚌</span><b>${termEsc(ti.name || '')}</b></div>
+    ${ti.addr ? `<p class="tt-a">${termEsc(ti.addr)}${ti.tel ? ' · ' + termEsc(ti.tel) : ''}</p>` : ''}
+    <p class="tt-n">출발 시각과 예매는 버스타고·티머니GO 등 공식 예매처에서 확인하세요.</p>
+    <div class="tt-links">${links.join('')}</div>
+  </div>`;
+}
 function termUI(){
   const chip = (key, val, label) => `<button type="button" class="tchip" data-${key}="${val}" aria-pressed="${TERM_ST[key] === val}">${label}</button>`;
-  return `<div class="term">
+  const head = termHead();
+  if (!TERM_ROUTES.length){
+    return `<div class="term">${head}
+    <p class="thint">터미널에서 출발하는 시외·고속·공항 노선의 출발 시각은 자료로 정리하지 않았습니다. 위 예매처에서 가는 날짜를 골라 확인하세요.</p>
+  </div>`;
+  }
+  return `<div class="term">${head}
     <div class="tsearch${TERM_ST.q ? ' has-q' : ''}">
       <span class="tsic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m15.7 15.7 4.6 4.6"/></svg></span>
       <input id="tq" type="search" inputmode="search" autocomplete="off" placeholder="노선 검색 (예: 서울, 인천공항, 대전)" aria-label="노선 검색" value="${termEsc(TERM_ST.q)}">
@@ -3295,7 +3325,10 @@ function cityRouteList(){
 function cityRouteCard(r){
   const via = r.dest || r.via || '';
   const fl = (r.first || r.last)
-    ? `<div class="badges"><span class="badge">첫차 ${r.first || '—'}</span><span class="badge">막차 ${r.last || '—'}</span></div>`
+    ? `<div class="badges"><span class="badge">첫차 ${r.first || '시간표 미제공'}</span><span class="badge">막차 ${r.last || '시간표 미제공'}</span></div>`
+    : '<div class="badges"><span class="badge">첫차·막차 시간표 미제공</span></div>';
+  const flNote = (!r.first || !r.last)
+    ? '<p class="desc" style="color:var(--ink3);font-size:12.5px">시간표 미제공(운수사/경기버스정보 확인) — 공식 데이터에 출발 시각이 없습니다.</p>'
     : '';
   return `<article class="card" data-cat="busroute" data-g="city" style="--c:#2f6b8f;--tint:#e8f1f6">
     <div class="card-top">
@@ -3305,6 +3338,7 @@ function cityRouteCard(r){
     </div>
     ${fl}
     ${via ? `<p class="desc">${via} 방면</p>` : ''}
+    ${flNote}
     ${r.note ? `<p class="desc" style="color:var(--ink3);font-size:12.5px">${r.note}</p>` : ''}
     <div class="acts"><button class="btn solid" type="button" data-route="${r.no}">${svg('pin')}노선도</button>${liveBtn(r.no, 'btn')}</div>
   </article>`;
