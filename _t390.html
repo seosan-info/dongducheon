@@ -1,0 +1,83 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>390 test</title>
+<style>body{font:12px/1.4 monospace;margin:0}#out{white-space:pre-wrap;padding:8px}iframe{margin:6px;border:1px solid #ccc}</style>
+</head><body>
+<pre id="out">running</pre>
+<script>
+const SITES=['dongducheon','yangpyeong','gapyeong','yeoncheon'];
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const HOOK='<scr'+'ipt>window.__errs=[];window.addEventListener("error",function(e){window.__errs.push("error:"+(e.message||""));});window.addEventListener("unhandledrejection",function(e){window.__errs.push("reject:"+String(e.reason));});</scr'+'ipt>';
+function ovf(d){
+  const vw=d.documentElement.clientWidth;
+  const bad=[...d.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&(r.right>vw+1||r.left<-1);});
+  return {vw:vw,sw:d.documentElement.scrollWidth,n:bad.length,sample:bad.slice(0,3).map(e=>e.tagName+'.'+(e.className||''))};
+}
+function findBtn(d,txt){return [...d.querySelectorAll('button')].find(b=>(b.textContent||'').includes(txt));}
+function cardText(d,key){
+  const arts=[...d.querySelectorAll('#list article')];
+  const a=arts.find(x=>(x.textContent||'').includes(key));
+  return a?a.textContent.replace(/\s+/g,' ').trim().slice(0,180):null;
+}
+async function run(site){
+  const r={site:site};
+  let html=await (await fetch('https://seosan-info.github.io/'+site+'/?v='+Date.now(),{cache:'no-store'})).text();
+  html=html.replace('<head>','<head><base href="https://seosan-info.github.io/'+site+'/">'+HOOK);
+  const fr=document.createElement('iframe');
+  fr.setAttribute('width','390');fr.setAttribute('height','844');
+  fr.style.cssText='width:390px;height:844px';
+  document.body.appendChild(fr);
+  fr.srcdoc=html;
+  await new Promise(res=>{fr.onload=res;});
+  await sleep(1800);
+  const d=fr.contentDocument,w=fr.contentWindow;
+  r.title=d.title;
+  r.overflow={};
+  r.overflow.default=ovf(d);
+  r.tabs=[...d.querySelectorAll('#tabs button')].map(b=>b.textContent.replace(/\s+/g,' ').trim());
+  const tabs=[...d.querySelectorAll('#tabs button[data-tier]')];
+  for(const t of tabs){
+    t.click(); await sleep(450);
+    const tier=t.dataset.tier;
+    r.overflow[tier]=ovf(d);
+    const txt=(d.querySelector('#list').textContent||'');
+    if(/undefined|NaN/.test(txt)) r['bad_text_'+tier]=txt.match(/.{0,40}(undefined|NaN).{0,40}/g).slice(0,3);
+    if(tier==='events'){
+      r.monthChips=[...d.querySelectorAll('#subs button[data-m]')].map(b=>b.textContent.replace(/\s+/g,' ').trim());
+      r.evSubChips=[...d.querySelectorAll('#subs button[data-t]')].map(b=>b.textContent.replace(/\s+/g,' ').trim());
+      r.eventCount=(d.querySelector('#count').textContent||'').replace(/\s+/g,' ').trim();
+      r.eventHas2027_03=/2027-03|2027\.\s*3|3월/.test(d.body.innerHTML.slice(0,400000))?'check':'no';
+    }
+    if(tier==='bus'){
+      r.busSubs=[...d.querySelectorAll('#subs button')].map(b=>b.textContent.replace(/\s+/g,' ').trim());
+      const inter=[...d.querySelectorAll('#subs button')].find(b=>(b.textContent||'').includes('시외·고속'));
+      if(inter){
+        inter.click(); await sleep(500);
+        r.overflow.busInter=ovf(d);
+        r.tterm=(d.querySelector('.tterm')?(d.querySelector('.tterm').textContent||'').replace(/\s+/g,' ').trim():null);
+        r.ttermW=d.querySelector('.tterm')?Math.round(d.querySelector('.tterm').getBoundingClientRect().width):null;
+        r.interCards=d.querySelectorAll('#list .tcard').length;
+        r.interListText=(d.querySelector('#list').textContent||'').replace(/\s+/g,' ').trim().slice(0,500);
+        r.interHint=(d.querySelector('#list .thint')?d.querySelector('#list .thint').textContent.replace(/\s+/g,' ').trim():null);
+        if(r.interCards)d.querySelectorAll('#list .tcard')[0].click();
+        await sleep(200);
+      }
+      const city=[...d.querySelectorAll('#subs button')].find(b=>(b.textContent||'').includes('시내버스'));
+      if(city){city.click(); await sleep(500); r.overflow.busCity=ovf(d);
+        r.c33_2=cardText(d,'33-2'); r.c33_3=cardText(d,'33-3'); r.c1330_4=cardText(d,'1330-4'); r.cddb=cardText(d,'연천똑버스01');
+      }
+    }
+    if(tier==='deal'){
+      r.dealText=(d.querySelector('#list').textContent||'').replace(/\s+/g,' ');
+      r.dealHasSeosan=/서산|테크노밸리/.test(r.dealText)?'YES':'no';
+      r.dealSample=r.dealText.slice(0,300);
+    }
+  }
+  r.errs=(w.__errs||[]).slice(0,8);
+  fr.remove();
+  return r;
+}
+(async()=>{
+  const out=[];
+  for(const s of SITES){ try{ out.push(await run(s)); }catch(e){ out.push({site:s,error:String(e)}); } }
+  document.getElementById('out').textContent=JSON.stringify(out,null,1);
+})();
+</script></body></html>
